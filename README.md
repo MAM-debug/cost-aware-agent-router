@@ -23,6 +23,7 @@ The objective is to investigate whether adaptive routing can reduce inference co
 Multi-step AI agents often perform several operations with different levels of complexity.
 
 Using the strongest available model for every operation can increase:
+
 - Inference expenditure
 - Token consumption
 - Execution latency
@@ -45,16 +46,17 @@ The project investigates how intelligent model selection can improve this trade-
 
 The planned system consists of the following components:
 
-1. **Agent Planner:** Breaks a user task into manageable steps.
-2. **Adaptive Router:** Selects an appropriate model for each step.
+1. **Agent Planner:** Breaks a user task into manageable steps and adapts the execution plan when necessary.
+2. **Router:** Selects an appropriate model tier for each individual step.
 3. **Model Providers:** Connects to supported AI model APIs.
 4. **Execution Layer:** Executes the selected model's operation.
-5. **Validation Layer:** Evaluates whether the generated output meets the task requirements.
-6. **Fallback Mechanism:** Escalates unsuccessful or inadequate operations to a stronger model.
-7. **Experiment Logger:** Records routing decisions, token usage, latency, and execution outcomes.
-8. **Analytics Dashboard:** Visualizes experimental performance.
+5. **Validation Layer:** Evaluates whether generated outputs meet task requirements.
+6. **Fallback Mechanism:** Handles unsuccessful or inadequate operations through retries and model escalation.
+7. **Budget Manager:** Tracks and enforces API expenditure limits.
+8. **Experiment Logger:** Records routing decisions, token usage, latency, and execution outcomes.
+9. **Analytics Dashboard:** Presents experimental performance and benchmark results.
 
-*This architecture is a proposed design and will evolve during implementation.*
+*This architecture represents the planned system design and will evolve during implementation.*
 
 ## Routing Strategies
 
@@ -123,6 +125,18 @@ All experimental results will be documented transparently. No performance improv
 
 *Versions represent the initial development environment and may change as the project evolves.*
 
+## Project Documentation
+
+The project maintains formal engineering documentation to guide implementation and preserve design decisions.
+
+| Document | Version | Description |
+|---|---|---|
+| Software Requirements Specification (SRS) | v0.2 | Defines functional and non-functional requirements, system scope, assumptions, and acceptance criteria. |
+
+The SRS serves as the requirements baseline for implementation.
+
+See [`docs/engineering-review/`](docs/engineering-review/) for engineering review documentation.
+
 ## Planned Project Structure
 
 ```text
@@ -140,6 +154,8 @@ cost-aware-agent-router/
 ├── tests/
 ├── research/
 ├── dashboard/
+├── docs/
+│   └── engineering-review/
 │
 ├── .env.example
 ├── .gitignore
@@ -211,23 +227,28 @@ Development and research will progress together.
 The workflow will include:
 
 1. Literature review and identification of research gaps.
-2. Architecture design and implementation.
-3. Baseline development.
-4. Benchmark construction.
-5. Controlled experimental evaluation.
-6. Ablation studies.
-7. Result analysis and documentation.
+2. Requirements analysis and architecture design.
+3. Core system implementation.
+4. Baseline development.
+5. Benchmark construction.
+6. Controlled experimental evaluation.
+7. Ablation studies.
+8. Result analysis and documentation.
 
 ## Current Project Status
 
-**Status:** Initial Development
+**Status:** Requirements & Engineering Design
 
 Current progress:
+
 - Git repository initialized.
 - Python virtual environment configured.
 - Initial dependencies installed.
-- Initial architecture under design.
-- Research methodology being developed.
+- Software Requirements Specification (SRS) v0.2 prepared.
+- Initial system architecture and requirements documented.
+- Engineering review and implementation planning in progress.
+
+Core application components and the routing engine are not yet implemented.
 
 Experimental results and performance claims are not yet available.
 
